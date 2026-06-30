@@ -1,232 +1,296 @@
-# 🏋️‍♂️ AI Fitness Coach
+# 🏋️ AI Gym Trainer
 
-**AI Fitness Coach** is an AI-powered personal fitness and wellness platform that continuously tracks workout form using computer vision, generates personalized nutrition plans, provides real-time AI coaching, and delivers actionable health insights — all through a premium dark-themed enterprise dashboard.
-
----
-
-## 🚀 Features
-
-- 👤 Real-time Pose Estimation & Skeletal Tracking
-- 🏋️ Automatic Squat Rep Counter with Form Grading
-- 🧠 AI-powered Fitness Chatbot (Google Gemini LLM)
-- 🥗 Personalized Diet & Meal Plan Generator
-- 📊 Dynamic Weekly Activity Charts with AI Insights
-- 📉 BMI Calculator with Health Classification
-- ✅ Daily Habit Tracker & Consistency Scoring
-- 💪 Workout Logging & History Management
-- 🔒 User Authentication & Profile Management
-- 📱 Fully Responsive Glassmorphic UI
+An intelligent fitness platform that combines **Computer Vision**, **Artificial Intelligence**, and **Personalized Health Analytics** to help users improve their workouts. The application automatically monitors exercise posture, counts repetitions, evaluates exercise form, generates customized meal plans, and provides AI-powered fitness guidance through an interactive dashboard.
 
 ---
 
-## 🏗️ System Architecture
+# ✨ Overview
+
+AI Gym Trainer is designed to eliminate manual workout tracking by using real-time pose estimation and AI-driven coaching. Users receive instant feedback while exercising, personalized nutrition suggestions, detailed progress reports, and health recommendations from an integrated AI assistant.
+
+The platform offers a modern dark-themed interface with responsive design for desktop and mobile devices.
+
+---
+
+# 🚀 Core Features
+
+### 🏃 Smart Exercise Tracking
+- Detects body posture using MediaPipe Pose.
+- Counts squat repetitions automatically.
+- Measures exercise depth and body alignment.
+- Provides live form correction during workouts.
+- Calculates exercise performance score.
+
+### 🤖 AI Personal Trainer
+- AI-powered fitness assistant using Google Gemini.
+- Answers workout-related questions.
+- Suggests exercise routines.
+- Generates motivational tips.
+- Provides personalized fitness recommendations.
+
+### 🥗 Smart Nutrition Planner
+- Creates customized meal plans.
+- Calculates calorie requirements.
+- Generates daily nutrition schedules.
+- Provides grocery recommendations.
+- Displays macro nutrient distribution.
+
+### 📊 Health Analytics
+- Weekly workout statistics.
+- AI-generated progress summaries.
+- Interactive activity charts.
+- Performance trends.
+- Personalized health insights.
+
+### ❤️ Health Tools
+- BMI Calculator.
+- Health category classification.
+- Daily habit tracking.
+- Water intake monitoring.
+- Sleep tracking.
+- Workout consistency score.
+
+### 👤 User Management
+- Secure login system.
+- User profile management.
+- Workout history.
+- Personal fitness records.
+- Saved AI conversations.
+
+---
+
+# 🏗️ Application Architecture
 
 ```
-Camera Feed
-    ↓
-MediaPipe Pose Detection
-    ↓
-Joint Angle Calculation (Hip, Knee, Ankle)
-    ↓
-AI Form Analysis Engine
-    ↓
-Fitness Actions
-    ├── Count Reps Automatically
-    ├── Grade Exercise Form (0-100)
-    ├── Provide Real-time Corrections
-    └── Log Workout to Database
-    ↓
-Gemini AI Engine
-    ├── Generate Motivational Quotes
-    ├── Analyze Weekly Chart Data
-    ├── Create Personalized Meal Plans
-    └── Answer Fitness Questions
-    ↓
-Enterprise Dashboard
+                 Webcam
+                    │
+                    ▼
+        MediaPipe Pose Detection
+                    │
+                    ▼
+      Body Landmark Extraction
+                    │
+                    ▼
+        Joint Angle Calculation
+                    │
+                    ▼
+        AI Exercise Evaluation
+          ├──────────────┐
+          │              │
+          ▼              ▼
+    Rep Counter     Form Analysis
+          │              │
+          └──────┬───────┘
+                 ▼
+         Workout Information
+                 │
+                 ▼
+          Gemini AI Services
+     ├──────────────────────────┐
+     │                          │
+ Meal Planner            AI Chatbot
+ Progress Analysis     Fitness Advice
+ Motivation Quotes     Health Insights
+                 │
+                 ▼
+         Interactive Dashboard
 ```
 
 ---
 
-## 🖥️ Technology Stack
+# 💻 Technology Stack
 
-| Layer              | Technology                                          |
-|--------------------|-----------------------------------------------------|
-| **Frontend**       | React, Vite, TailwindCSS, Recharts, Framer Motion   |
-| **Backend**        | Python, FastAPI, Uvicorn (ASGI)                      |
-| **Database**       | MySQL (PyMySQL)                                      |
-| **AI / LLM**       | Google Gemini API (`google-genai` SDK, `gemini-2.5-flash`) |
-| **Computer Vision** | Google MediaPipe Pose (Browser-side, WASM/SIMD)     |
-| **Styling**        | Glassmorphism, CSS Variables, Dark Theme              |
-
----
-
-## 🔄 Workflow
-
-1. User logs in through the **themed authentication page**.
-2. **Dashboard** loads real-time fitness metrics, weekly charts, and Gemini AI-generated insights.
-3. User navigates to **AI Squat Trainer**:
-   - Camera activates and MediaPipe tracks body landmarks.
-   - Joint angles are calculated in real-time (hip-knee-ankle).
-   - Reps are counted automatically when proper squat depth is achieved.
-   - Live text feedback guides form corrections.
-4. User visits **Diet Coach**:
-   - Profile data (age, weight, height, goal) auto-populates the form.
-   - Gemini AI generates a full-day meal plan with macros and a grocery list.
-5. User opens **AI Chatbot**:
-   - Quick-action suggestion cards (Swiggy/Paytm style) offer common queries.
-   - Gemini LLM responds with detailed, contextual fitness advice.
-6. **Habit Tracker** logs daily water intake, sleep, steps, mood, and workout completion.
-7. All data is persisted to **MySQL** and visualized across the dashboard.
+| Category | Technologies |
+|----------|--------------|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | FastAPI, Python |
+| Database | MySQL |
+| AI Model | Google Gemini 2.5 Flash |
+| Computer Vision | MediaPipe Pose |
+| Charts | Recharts |
+| Animation | Framer Motion |
+| Styling | Glassmorphism UI |
 
 ---
 
-## 📂 Project Structure
+# 🔄 Application Workflow
+
+### Step 1
+User signs into the application.
+
+### Step 2
+Dashboard displays health statistics, workout summaries, and AI-generated insights.
+
+### Step 3
+User starts the AI Trainer.
+
+- Webcam starts automatically.
+- Body landmarks are detected.
+- Joint angles are calculated.
+- Exercise repetitions are counted.
+- Live posture feedback is shown.
+
+### Step 4
+Workout data is stored in MySQL.
+
+### Step 5
+User accesses the Diet Planner.
+
+- Personal details are loaded.
+- Gemini AI creates a customized meal plan.
+- Nutrition values are displayed.
+
+### Step 6
+User interacts with the AI Chatbot for fitness guidance.
+
+### Step 7
+Habit Tracker records daily activities including:
+
+- Water intake
+- Sleep
+- Steps
+- Exercise completion
+- Mood
+
+### Step 8
+Progress charts and AI summaries are generated automatically.
+
+---
+
+# 📂 Project Structure
 
 ```
-ai-fitness-coach/
+AI-Gym-Trainer
 │
-├── frontend/
-│   ├── src/
-│   │   ├── components/       # Layout, Sidebar, TopNav, Modals, Charts
-│   │   ├── pages/            # Dashboard, DietCoach, Chatbot, Trainer, Habits
-│   │   ├── hooks/            # useMediaPipe, useTheme, useToast
-│   │   ├── services/         # API client (Axios)
-│   │   ├── utils/            # Pose math utilities
-│   │   ├── assets/           # Images, icons
-│   │   └── index.css         # Global theme & design tokens
-│   ├── public/
+├── frontend
+│   ├── src
+│   │   ├── components
+│   │   ├── pages
+│   │   ├── hooks
+│   │   ├── services
+│   │   ├── utils
+│   │   ├── assets
+│   │   └── styles
+│   │
+│   ├── public
 │   ├── package.json
 │   └── vite.config.js
 │
-├── backend/
-│   ├── database/             # MySQL connection & queries
-│   ├── models/               # Pydantic schemas
-│   ├── routers/              # FastAPI route handlers
-│   ├── services/             # Gemini AI & analytics services
-│   ├── main.py               # App entry point
+├── backend
+│   ├── database
+│   ├── models
+│   ├── routers
+│   ├── services
+│   ├── main.py
 │   ├── requirements.txt
 │   └── .env
 │
-├── assets/
-│   └── screenshots/          # Project screenshots
+├── assets
+│   └── screenshots
 │
 └── README.md
 ```
 
 ---
 
-## 🎯 Problem Statement
+# 🎯 Motivation
 
-Traditional fitness apps rely on **manual input** — users must count their own reps, guess their form quality, and follow generic meal plans. There is no real-time verification of whether an exercise is performed correctly, leading to injuries and ineffective training.
+Many existing fitness applications require users to manually record workouts and estimate exercise quality themselves. This often results in incorrect posture, inaccurate progress tracking, and generic health advice.
 
-**AI Fitness Coach** solves this by combining **computer vision** for autonomous exercise tracking with **generative AI** for personalized coaching — creating an intelligent fitness companion that watches, corrects, plans, and motivates.
-
----
-
-## 💡 Key Highlights
-
-- 🤖 **Autonomous AI Fitness Agent** — Tracks, counts, and grades exercises without manual input
-- 👁️ **Real-time Computer Vision** — MediaPipe skeletal tracking directly in the browser
-- 🧠 **Gemini LLM Integration** — Powers chatbot, meal plans, motivational quotes, and chart analytics
-- 🎨 **Premium Dark UI** — Glassmorphic cards, gradient accents, micro-animations
-- 🔄 **Graceful Fallbacks** — Every AI feature defaults to curated mock data when API quota is exhausted
-- 📱 **Fully Responsive** — Works seamlessly on desktop, tablet, and mobile
-- 🗄️ **Persistent Storage** — All workouts, habits, and chat history saved to MySQL
+AI Gym Trainer addresses these limitations by combining computer vision with artificial intelligence to create an intelligent fitness companion capable of observing, evaluating, guiding, and motivating users throughout their fitness journey.
 
 ---
 
-## 📈 Future Scope
+# ⭐ Project Highlights
 
-- 🏃 Multi-exercise Support (Push-ups, Lunges, Planks)
-- 📹 Workout Session Recording & Playback
-- 🏢 Google Places API Gym Finder Integration
-- 👥 Multi-user Authentication (JWT)
-- ☁️ Cloud Database Synchronization
-- 📱 Mobile App (React Native)
-- 📊 Weekly/Monthly Progress Reports (PDF Export)
-- 🏆 Gamification & Achievement Badges
-
----
-
-## 📷 Screenshots
-
-### Dashboard
-<!-- Add your screenshot here -->
-![Dashboard](./assets/screenshots/dashboard.png)
-
-### AI Squat Trainer
-<!-- Add your screenshot here -->
-![AI Trainer](./assets/screenshots/squat_trainer.png)
-
-### AI Pose Analyzer
-<!-- Add your screenshot here -->
-![Pose Analyzer](./assets/screenshots/pose_analyzer.png)
-
-### AI Diet Coach & BMI Calculator
-<!-- Add your screenshot here -->
-![Diet Coach](./assets/screenshots/diet_coach.png)
-
-### AI Fitness Chatbot
-<!-- Add your screenshot here -->
-![Chatbot](./assets/screenshots/chatbot.png)
-
-### Habit Tracker
-<!-- Add your screenshot here -->
-![Habit Tracker](./assets/screenshots/habit_tracker.png)
-
-### Profile Management
-<!-- Add your screenshot here -->
-![Profile Modal](./assets/screenshots/profile_modal.png)
+- AI-powered exercise monitoring
+- Automatic repetition counting
+- Real-time posture correction
+- Personalized AI nutrition planning
+- Intelligent chatbot assistance
+- Interactive dashboard
+- Responsive modern interface
+- MySQL data persistence
+- AI-generated workout summaries
+- Browser-based pose detection
 
 ---
 
-## 📦 Running the Project Locally
+# 🔮 Future Improvements
 
-### Prerequisites
+- Support for multiple exercises
+- Workout recording and replay
+- Smart wearable integration
+- JWT Authentication
+- Cloud database synchronization
+- Mobile application
+- PDF fitness reports
+- Achievement badges
+- Social workout sharing
+- Voice-guided AI coaching
+
+---
+
+# ⚙️ Installation Guide
+
+## Requirements
+
 - Python 3.10+
 - Node.js 18+
 - MySQL Server
 
-### Backend Setup
+---
+
+## Backend
+
 ```bash
 cd backend
+
 pip install -r requirements.txt
-python -m uvicorn main:app --reload --port 8000
+
+uvicorn main:app --reload --port 8000
 ```
 
-### Frontend Setup
+---
+
+## Frontend
+
 ```bash
 cd frontend
+
 npm install
+
 npm run dev
 ```
 
-### Environment Variables
-Create `backend/.env`:
+---
+
+# 🔐 Environment Variables
+
+Create a `.env` file inside the backend folder.
+
 ```env
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
 MYSQL_USER=your_username
 MYSQL_PASSWORD=your_password
-MYSQL_DB=aigym
-GEMINI_API_KEY=your_gemini_api_key
+MYSQL_DB=ai_gym
+
+GEMINI_API_KEY=your_api_key
 ```
 
-Open [http://localhost:5173/](http://localhost:5173/) in your browser.
+---
+
+
+```
 
 ---
 
-## 👨‍💻 Team
+# 👨‍💻 Development BY
 
-**Team VICKY**
+Maddi Karthikeya 
 
-- **Shabarish Kaluva**
-- **Ram Lekkala**
 
-📍 BVRIT
+# 📄 License
 
----
-
-## 📜 License
-
-This project was developed for educational and major project evaluation purposes.
+This project is developed for academic learning and educational demonstration purposes. It is intended for major project evaluation and research activities.
